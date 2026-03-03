@@ -1,0 +1,44 @@
+// Hooks
+
+// functinal components me humne sjha ki ui kaise bnaya jata h 
+// agar hume react me koi feature implement karna tha yrr react k code ko imlement karna tha to 
+// phle functinal componenets ka use kiya jata tha par ab 
+// par dikkate aati thi 
+
+// isliye ab use ho rhe h Hooks
+
+// hooks 
+// hooks are basically special type  functions hote h 
+// jo alag lag tasks ko perform karte h 
+
+// types of hooks :
+// 1. useState - states ko manage karta h 
+// states - jaise hmne counter bnaya // usme abhi 0 h to ye ek sate h
+// count badha 1 hua ye dusri state h 
+// har ek change chhote se chhota bhi ek nyi state bn jaati h
+
+// to ek state se dusri state jane ka transition jo h usko ,anage karta h useState hook
+
+// 2. useEffect - side stack ko manage karta h
+// jaise kisi api call // jo side by side chl rhah bina main process ko disturb kiye // usko manage krna  
+// DOM manipulation, api call , event listener
+
+// 3. useRef -  kisi bhi DOM element ko select karne ka kaam krta h 
+// ye react k through select karta h 
+// direct nhi karta h jaise hum js se krte h 
+// mutable values hold karne k liye jo re render trigger na kare , ya dom acess karne l ;iye
+
+// 4. useContext - global context ko manage karne ka kaam krta h 
+// jjo chij commonly sabke liye available h unko manage krta h
+// global state consume without prop drilling
+
+// 5. useReducer - complex logic ko manage krta har// jiase user login h ki nhi // kisko kya access dena h 
+// redux jaisa chhota version
+
+// 6. useCallback - 
+// // optimization k liye kaam me aata h
+
+// optimization - jo chij change ho rhi h usi ko change kre baaki ko re render na kare 
+
+// 7. useMemo - memoization k liye use hota h
+// optimization k liye kaam me aata h

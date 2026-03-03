@@ -1,0 +1,178 @@
+09_React
+// basic useState 
+
+// agar hum aise function se direct values change karne lge ya DOM manipulation kare to 
+// page par kucch chnage nhi ayega 
+
+// value change ho bhi jayegi par screen par hmko show nhi hoga 
+
+const changeA= ()=>{
+    console.log("a before" , a)
+    a++;
+    console.log('a after' , a)
+  }
+
+<h1>The value of A is {a}</h1>
+
+        <button onClick={changeA} >Change A</button>
+
+// is chij ko implement karne k liye hmko usestate hook ka upyog karna pdega
+
+// use krne k liyte
+
+usestate // likhege or click karege to import bhi ho jayega 
+import React, { useState } from 'react'
+
+// phir isko kaat ke vapas se likhege
+// suggestion me useStateSnippet aayega usko click karna h
+// snippet bn jayega 
+const [first, setfirst] = useState(second)
+
+// is ka use karke ab hum direct value chnage nhi kr rhe ab hum react se bol rhe h ki value change kr do
+
+const [a, setA] = useState(20)
+
+  const changeA = ()=>{
+    setA(30)
+  }
+<button onClick={changeA} >Change A</button>
+
+// ab properly change hoga
+// snippet me jo a vo read only h1
+// or jo setA usme change hoga
+
+// agar hum direct change krte h value to pura DOM re render hota h1
+// or ab hum react k through kar rhe h to sirf utna sa part rerender hoga jha change aaya h
+
+
+10_React
+// Advanced useState 
+
+// jo hmara setnum function hota vo asynchronously chlta h jisse 
+
+const btnClicked = ()=>{
+    setnum(20)
+    console.log(num)
+  }
+
+ // is case me bhi phli baar console par value 10 hi dikhayega  
+ // kyuki ye asynchronous work h setnum(20) 
+
+
+const btnClicked = ()=>{
+    setnum(num+5)
+    console.log(num)
+  }
+
+  // or is case me har baar console ki  value ek step pichhe chlegi
+
+
+// or agra hum 
+
+const btnClicked = ()=>{
+    setnum(num)
+    console.log(num)
+  }
+
+// ye kare to react re render nhi karega 
+// mtlb num ki value ko htakar vaps num nhi likhega 
+// vo jaisa h vaisa hi rhne dega   
+
+
+// objects me kaise values change krte h
+
+const [obj, setobj] = useState({user: 'Sarthak' , 'age': 29 , 'email': 'sarthak@gmail.com'})
+
+// yha do solution h is chijn k
+
+// 1. Destructuring
+
+// java script m agar hum koi variable bnate h 
+// to vo memory me kisi ek jgh ko alocate kr diya jata h variable name ko 
+
+// par jb hum ek array , object , function ,bnate h 
+// ye ko name ko memory me jgh di h vha sirf reference store hota h us address ka jha actual array ka data store kiya gya h
+
+// islye array , object , function  ko reference variable khte h
+
+// ab agr humne ek dusra array bnaya jisko bol diya 
+// arr2 = arr1
+// to arr2 ki jgh par vi same hi data ka reference store hoga jo arr1 pe tha 
+// isliye hum arr1 me chanage kre ya arr2 me humko dono me hi change dikhega 
+
+// par destructure karne ka mtlb h same to same values copy karna 
+// par destructuring me reference same nhi bchta 
+// alag alag ko refere karege
+const newObj = {...obj}\
+
+
+// final code for this method for objects
+const [obj, setobj] = useState({user: 'Sarthak' , 'age': 29 , 'email': 'sarthak@gmail.com'})
+
+const btnClicked = ()=>{
+    // console.log(obj.user)
+
+    // hmne ek nya obj bnaya h jo ki barabar h purane obj se
+    const newObj = {...obj}
+    // console.log(newObj)
+    newObj.user= 'Aman'
+    // console.log(newObj.user)
+    setobj(newObj)
+  }
+
+// the other method
+  const btnClicked = ()=>{
+    setobj(prev=>({...prev , age:30 , user:'Rohit'}))
+  }
+
+// sirf age change
+  const btnClicked = ()=>{
+    setobj(prev=>({...prev , age:30 }))
+  }
+
+
+
+
+
+
+
+// Batch update 
+const [num, setNum] = useState(10)
+
+  const btnClicked = ()=>{
+    console.log("chl ra h")
+    setNum(num+1)
+    setNum(num+1)
+    setNum(num+1)
+  }
+
+// is trh se krne par hmko lg rha h ki value 3 se bdhegi par
+// value ek se hi bdhegi kyuki num ki value identify hi nhi kar pa rha h
+
+
+// agar hum isko efficiently karna chahte h to 
+// efficient
+  const btnClicked = ()=>{
+    setNum(prev => (prev+1))
+    setNum(prev => (prev+1))
+    setNum(prev => (prev+1))
+    setNum(prev => (prev+1))
+  }
+
+// ab barabar 4 se update hogi 
+
+
+
+
+
+// with arrays
+const [num, setnum] = useState([10,20,30,40])
+
+  const btnClicked = ()=>{
+      const newNum = [...num]
+      console.log(newNum)
+      newNum.push(99)
+      console.log(newNum)
+
+      setnum(newNum)
+  }

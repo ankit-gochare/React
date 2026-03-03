@@ -1,0 +1,47 @@
+// agar hummko dark theme chahiye browser pe to dark reader extension juse kro
+
+// react
+// is developed by meta (facebook) in 2013
+// it is a javascript library 
+// used to make ui(frontend)
+
+// frontend to html se bhi bn jata h to isme kya khaas h 
+// isse hum complex ui bnate h 
+
+// the basic difference 
+// agar humara ui html css js se bnan h 
+// to agar koi chij user update karta h 
+// to vo updated chij hmko tb hi dikhegi jb hum page ko reload karege 
+// bina reload k vo purana hi data show karta rhega
+// conclusion ye h ki har ek chhoti si chij jaise notification count ya message count aisi kisi hij me bhi update hoga to humko pura page reload karna hoga us change ko dekhne k liye 
+
+// par react k saaath aisa nhi h
+// react component based architecture me bnati h sabhi chijo ko
+// means puri website ko hum alag aag chunks ya parts me tod dege
+// to isse hoga ye ki website k jis bhi part me updation hoga sirf vo part hi reload hoga baaki ka website as it is rhegi
+
+// reast js is a js library 
+// library is used to give a feature  to the paricular website
+// sirf koi ek feature 
+// free to change different features 
+// kyuki har feature k liye alag library
+
+// more examples of libraries are 
+GSAP (animation library - for making moving animations) 
+Lenis (smooth scrolling on website)
+
+// Distinct from libraries frameworks are (sb kuchh mujhe ek saath hi mil jaata h)
+// jo mil gya h usi ko use krna pdega 
+// jada changes nhi kr skte 
+// sabhi features ek hi framework me
+
+// examples of framework
+nextjs
+angular
+
+
+
+
+// now we learn creating element from js 
+
+// react js cdn

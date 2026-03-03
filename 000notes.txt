@@ -1,0 +1,29 @@
+First - 00:00:00 - Introduction
+Second - 00:01:10 - React Overview
+Third - 00:17:48 - Import & Export
+Fourth - 00:28:47 - Real DOM vs Virtual DOM
+Fifth - 00:36:42 - Setting Up React with Vite
+Sixth - 01:06:28 - Components Explained
+Seventh - 01:26:02 - Understanding Props
+Eighth - 01:47:37 - Mini Projects using Props
+Ninth - 02:50:43 - Styling with CSS
+Tenth - 03:06:48 - Intro to Tailwind CSS
+Eleventh - 03:18:23 - UI Design Project
+Twelfth - 04:30:51 - Working with Functions
+Thirteenth - 04:56:23 - Understanding Hooks
+Fourteenth - 05:12:10 - Advanced State Management
+Fifteenth - 05:55:58 - Form Handling in React
+Sixteenth - 06:03:20 - Two-Way Data Binding
+Seventeenth - 06:15:46 - Notes App Project
+Eighteenth - 07:21:25 - Using LocalStorage
+Nineteenth - 07:33:35 - API Calls in React
+Twentieth - 07:54:37 - useEffect Hook Explained
+Twenty-first - 08:17:01 - Gallery Project
+Twenty-second - 09:15:20 - React Router DOM Basics
+Twenty-third - 09:42:16 - Advanced Routing
+Twenty-fourth - 10:26:36 - Bonus Concepts
+Twenty-fifth - 10:36:43 - Context API Introduction
+Twenty-sixth - 10:44:18 - Children as Props
+Twenty-seventh - 10:57:11 - Context API in Action
+Twenty-eighth - 11:15:13 - Outro
+

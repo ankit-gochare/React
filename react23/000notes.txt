@@ -1,0 +1,111 @@
+// Context Api intro
+
+// props pass hote h ek parent se usk child ko 
+// app->navbar->sidebar->userprofile
+
+// par problem is ki hum direct
+app->userprofile 
+// is tarh data pass nhi kr skte 
+
+
+// chhoti chhote project me to ye method sahi kaam kr legi 
+
+// par Agar hum bade bade applications bnate h to hume vha need hoti h data centralization ki
+// data centralization ka mtlb h ki data kisi ek jgh par rkha hua h or
+// sbhi vhi se usko access kr rhe h
+
+// agar data centralized h to hme koi bhi change in data sirf kisi ek jgh hi krna hoga
+
+// agar data centralized nhi h to hume har jgh chnage krna hoga 
+/
+
+// data centralization hum kr skte h through context Api
+
+// Context api ko smjhne k liye 3  chije h
+
+// 1. Context - hmko create krna pdega 
+// 2. provider - jb ek baar context create ho gya to hum context provide kr skte har
+// 3. useContext - jb context provide bhi kar diya , to iska usekr k data ko use kr skte h jha jrurt ho
+
+
+
+
+// Children in props
+
+// context api use krne k liye
+
+// make a folder context in src
+// make ThemeContext.jsx in context
+
+// ab hmko ThemeContext.jsx k code ko krna h wrap App.jsx k around
+// go to main.jsx
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import ThemeContext from './context/ThemeContext.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <ThemeContext>
+    <App />
+  </ThemeContext>,
+)
+
+// strictmode ki jgh Theme context se wrap kar diya h 
+// problem ye h ki agar hum themecontext se app.jsx ko wrap karege to hmko page par 
+// themecontext dikhaye dene lgega
+
+// kyuki ThemeContext jo h vo ab app ka parent bn chuka h 
+
+// to is problem ko solve krne k liye hum themecontext me jake themecontext ki uska children render kra skte h 
+
+const ThemeContext = (props) => {
+  return (
+    <div>
+        {/* ThemeContext */}
+        {props.children}
+    </div>
+  )
+}
+
+export default ThemeContext
+
+
+// ab wra ho gya har
+
+// ab hum create krege context ThemeContext me 
+
+import React, { createContext } from 'react'
+
+const ThemeDataContext = createContext()
+
+// ab context create ho chuka h 
+
+
+// ab is context ko karna pdega hmko export
+export const ThemeDataContext = createContext()
+
+// ab data provide karna pdega 
+// provide krne k liye props.children ko wrap kr deg 
+<ThemeDataContext.Provider data='Ankit >
+    {props.children}
+</ThemeDataContext.Provider >
+
+// ab hum isme data pass kr skte h 
+<ThemeDataContext.Provider value='Ankit >
+    {props.children}
+</ThemeDataContext.Provider >
+
+
+// ab is data ko use krna h navbar me 
+import React, { useContext } from 'react'
+
+const data = useContext(ThemeDataContext)
+console.log(data)
+
+
+// const data = useContext(ThemeDataContext)
+// is line ka use karke hum khi bhi use kr skte h data
+
+

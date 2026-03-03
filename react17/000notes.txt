@@ -1,0 +1,87 @@
+// Local Storage
+// the browser memory is called the local storage
+
+// local storage check kaise kre
+// inspect 
+// application
+// local storage 
+
+// local storage jis bhi url ka h us url par hmara data hmehs ak liye store hota h 
+// even jb hum laptop restatart bhi kr de tb bhi rhta h 
+
+// yhi par ek session storage bhi hota 
+// session storage tb tk hi rhta h jb tk hmara session chalu hota h 
+
+
+// agar local storage ko clear karna h 
+localStorage.clear()
+
+// agar session storage clear krna h 
+sessionStorage.clear()
+
+// Local storage me jb bhi hum kuchh data store karte h to vo hita h key value pair me 
+
+// kuchh data set karne k liye
+localStorage.setItem('user' , 'Ankit')
+
+// agar hum ye command hta bhi de to bhi ye store rhega hi tb tk hum clear a karne
+// website reload ya restart kre tb bhi rhega
+// yha tk ki hum server bhi restart kare tb bhi dikhega 
+
+// Local Storage pr store value ko get aur use krna
+localStorage.getItem('user')
+
+// kisi specific data ko remove krne k liye
+localStorage.removeItem('age')
+
+
+// ab dekhte h reference variables ko store aur retrieve karna 
+// array , objects
+
+const user ={
+    username:'Ankit',
+    age:'20',
+    city:'Indore'
+  }
+
+  // console.log(user)
+
+  localStorage.setItem('user' , user)
+
+// save to ho jayega ye par
+[object Object]
+// is form me save hua h
+// kyuki jb hum kuchh bhi data store karte h local storage me 
+// jo ki key value pairs me store hota h to
+// value hmko deni hoti h strings me
+
+// to hmko object ko bhi strings k form me convert krna hoga 
+
+// jiske liye hum use karege 
+JSON.stringify()
+
+localStorage.setItem('user' ,JSON.stringify(user))
+
+// ab sahi se store ho gya hi
+{username: "Ankit", age: "20", city: "Indore"}
+
+
+// ab jb ye store ho gya hlocal storage me to ab agar hum ye command hta bhi de to bhi ye store hi rhega
+
+// ab hum is user object ko get karege
+const user = localStorage.getItem('user')
+console.log(user)
+console.log(typeof(user))
+
+// console
+{"username":"Ankit","age":"20","city":"Indore"}
+string
+// par ye ek string k form me mila h 
+// object k form me nhi mila
+
+// to ab hmko isko object k form me convert krna hoga 
+JSON.parse()
+
+const user = JSON.parse(localStorage.getItem('user'))
+  console.log(user)
+  console.log(typeof(user)) // object

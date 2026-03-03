@@ -1,0 +1,18 @@
+// component - chhota sa piece of code jo ki kisi ek feature k liuye use ho rha h 
+
+// component based architecture development k liye 
+
+// App.jsx me jo App function export ho rha h usme saari chije nhi likhni h
+// humko alag alag component bnane h 
+
+// src me components folder bnaye 
+// uske andar hum jsx files bnayege 
+// card.jsx
+
+// agar hmko function call karna h to function call ko curly braces me likhna hoga
+{Card()}
+
+// function hi nhi agar koi or bhi variable ki value print karana h ya use karni h to {} me hi likhna hoga 
+
+// same types k multiple components bnana h par with diffrenet data in them
+// this done through props drilling

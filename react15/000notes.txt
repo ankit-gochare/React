@@ -1,0 +1,66 @@
+// ab hum handlde karege inputs ko 
+// basically isme main chij ye h ki 
+// hum jo bhi input me likh rhe h vo direct likh rhe h 
+// par hmko ye nhi karna h 
+// react ki help se likhna h 
+
+// isiko ko blte h two way binding 
+
+// two way binding is basically a 1 teer se 2 nishane type
+
+// hum input me bhi likhna chahte h vo directly nhi likhte 
+// jb hum input me kuchh bhi likhte h to vha par ek event chlta h jiska naam h 
+onchange
+
+<input className='px-20 py-10 m-10 text-2xl bg-gray-500' type="text" placeholder='Enter you name' value='' onChange={(e)=>{
+          console.log('user entering.' , e.target.value)
+        }} />
+
+// agar hum aise value='' 
+// likh dete h to user jo bhi likhege vo us input box me nhi dikhega 
+//n par kyuki humne onchange par function lgaya h to 
+// console par dikh rha h 
+// par is baar hmko sirf ek hi alphabet dikhega jo us time type kiya h 
+// pura nhi dikhega jaise normally dikhta h 
+
+user entering. s
+user entering. a
+user entering. r
+user entering. t
+user entering. h
+user entering. a
+user entering. k
+
+
+// or agr ab hum
+value='sarthak' 
+// likh de to ab hum us ko chnage hi nhi kar skte h 
+
+// or ab agra hum ye kare 
+const [title, settitle] = useState('')
+
+<input className='px-20 py-10 m-10 text-2xl bg-gray-500' type="text" placeholder='Enter you name' value={title} />
+
+// to input me title ki value dikhegi
+// par abhi empty h to kuchh nhi dikh rha
+// or kuchh change bhi nhi hora likhne pr
+
+
+// par ab hum onchange lga k usme set title lgayege to saari problem solve 
+
+<input className='px-20 py-10 m-10 text-2xl bg-gray-500' type="text" placeholder='Enter you name' value={title} onChange={(e)=>{
+          settitle(e.target.value)
+        }} />
+
+
+// or is trh hum react ki help  se form ka input de pa rhe h
+
+// submithandler aisa hoga
+const submitHandler = (e)=>{
+      e.preventDefault()
+      console.log("Form submitted by" , title)
+
+      settitle('')
+  }
+
+// isse page to reload nhi hoga par input value ht jayega form submit k baad  

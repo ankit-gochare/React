@@ -1,0 +1,65 @@
+// making folders of react with the help of vite
+// vite is a bundler (bundler isa tool helps in making folders)
+
+// kuchh time phle tk react command use krte the hum treact folder bnane k liye
+npm create-react-app
+
+// but react k developers ne ab isko use krna bnd kar diya h 
+// becausethey said use react as a framework kisi k bhi sath ya to next k sath ya remix k saath
+
+// but in the learning phase we use 
+npm create vite
+
+◇  Project name:
+│  01-React
+│
+◇  Package name:
+│  01-folder
+│
+◇  Select a framework:
+│  React
+│
+◇  Select a variant:
+│  JavaScript
+
+// now run one by one
+ cd 01-folder
+  npm install
+  npm run dev
+
+// npm run dev will start the server
+
+// sb kuchh ho gya h 
+
+// ab yha hum src folder me dekhe 
+// to app.jsx h // isse se vo sab dikh ra h page page
+// iska App function export ho rha h 
+// jisko import kiya h main.jsx ne 
+// main.jsx create karta h rootElement index.html me 
+
+// kuchh extra chije jo abhi k liye jruri nhi h unko remove kar diya h 
+// app.jsx ka parent h main.jsx aur main.jsx ka parent h index.html
+
+// shortcut for function importing react in app.jsx
+// rafce 
+// react arrow function component export 
+import React from 'react' 
+
+const App = () => {
+  return (
+    <div>App</div>
+  )
+}
+
+export default App
+
+// hum ek function se sirf ek hi chij return kar skte h \
+
+// folder me konsi chij kya h 
+
+// assets - kuchh bhi hmari kaam ki chije rkh skte h jaise svg icons etc.
+
+// public - iske andar hum static chijo ko rkhte h jaise fonts ki file , images , videos etc.
+
+// .eslintrc.config.js - set of rules likhe hote h jo throughout the project use krne h
+

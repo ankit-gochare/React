@@ -1,0 +1,6 @@
+// project using props drilling
+
+// to use icons
+npm install lucide-react
+
+// or use remix icons 

@@ -1,0 +1,3 @@
+// now we will see handling multiple js files
+
+// now we will learn making elements from react

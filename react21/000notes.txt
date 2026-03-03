@@ -1,0 +1,122 @@
+// React Router DOM
+
+// Routing - ek page se dusri page par jaana 
+// React me routing inbuilt nhi hoti 
+// to routing perform karne k liye hum ke libraray ka use krte h
+react router dom
+
+// react router dom hme multiple trh k routers  deta h 
+// jisme pehla h
+
+// 1. BrowserRouter -
+// BrowserRouter ek history api naam ki web api ko use karta h 
+// jisse hum browser pe bhot achchhe se routing kar paate h 
+// isme sab kuchh client based routing pr chlta h
+// ye sabse normal or basic router h jo reactdom provide karta h 
+
+Sheriyans.com = /
+Sheriyans.com/courses = /courses
+sheriyans.com/about = /about
+
+// 90% of the time we use BrowserRouter
+
+// 2. Hash router -
+// a declarative router that store the location in the hash portion of the url so it is not sent to the server
+Sheriyans.com = /#/
+
+// 3. Memory Router-
+// memory me sab kuchh store krt achchhe
+
+// 4. Static Router-
+// static site generation me help karta hash
+// isko jada use karte h nextjs remixjs
+
+
+
+// go to react router dom
+
+npm i react-router-dom
+
+// go to main.jsx because vo parent h app.jsx ka 
+// import kro BrowserRouter
+import {BrowserRouter} from 'react-router-dom'
+
+// agar hmo yha Browserrouting perform karna h to pure app ko wrap karna hoga Browser router se 
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import {BrowserRouter} from 'react-router-dom'
+
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
+// ab hum routing perform kar skte h
+
+// go to src 
+// create folder - pages
+// create file Home.jsx , About.jsx , Contact.jsx in pages 
+
+// ab humko app.js me bnane pdege routes 
+// go to app.jsx
+import {Routes , Route} from 'react-router-dom'
+
+// isme Route sbhi individual routes k liye use hoga
+// Routes ek container h jiske andar saare route rhege 
+
+// BrowserRouter ki help se so\pa(Single page application) bnti h
+// mtlb jb hum route change kr de tb page reload nhi hota h 
+// bina page rload k hi nya route ka element render ho jata h or route bhi chnage hon jata h 
+
+import React from 'react'
+import {Routes , Route} from 'react-router-dom'
+import Home from './pages/Home'
+import Contact from './pages/Contact'
+import About from './pages/About'
+
+const App = () => {
+  return (
+    <div>
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/about' element={<About />} />
+        <Route path='/contact' element={<Contact />} />
+
+      </Routes>
+    </div>
+  )
+}
+
+export default App
+
+// everything is working 
+
+// <Routes>
+// </Routes>
+// k bahar (phle ya baad me ) jo bhi likhege vo hmesha sabhi routres par dikhta hi rhega or vo saath me hi dikhega 
+// aisa lgega ki uske upar likha h  
+
+// ye aisa isliye ho rha h kyuki hmare sirf routes change ho rhe h uske alava page pr koi chnage nhi ho rha h 
+// isliye page ko render bhi nhui hon a pd rha 
+
+// sb kuchh sahi chl rha h abhi bs 
+// route change hone pr reloading hoti h
+// kyuki hm link k liye use kr rhe h anchor tag
+
+// hmko use karna Link tag jo react router dom provide krta h 
+
+// go to Navbar.jsx
+import {Link} from 'react-router-dom'
+
+<div className='flex items-center gap-40 text-3xl' >
+          <Link to='/' >Home</Link>
+          <Link to='/about' >About</Link>
+          <Link to='/contact' >Contact</Link> 
+        </div>
+
+// ab relad nhi hoga page route change pr
+// isse hmara single page application bn chuka h 

@@ -1,0 +1,55 @@
+// Real DOM
+
+// jo hum actual tree like structure bnate h html ka vo real dom hota h
+
+// problem with real DOM 
+// agar humne ye set kiya h ki kisi ek chij ko click karne se koi heading chnage ho jaye 
+// par yha dikkat ye h ki jb vo ek chij chnage hogi tb puri website ya pura dom vaps se reload hoke render hoga hi reload hogi
+
+// Virtual DOM 
+// virtual DOM ka concept react ne laaya h 
+// virtual DOM ka mtlb hota h virtual Dom real DOM ki ek copy bna leta h 
+// technically to ye ek hi copy bnata h par lbhi kbhi ye jada copies bhi bn aksta h ye depend karta h hmare code par
+
+// to jo chnage copy me hua h kisi button click se 
+// real vale me bs usiko change krega 
+// pura DOM render nhi karega
+
+// change karne k liye ye copy vala khud ko rela se compare krega or jo jo chije change hogi unko update kr dega 
+
+// isse hmare browser ko jada mehnat nhi karni pdehgi or hmara app bhot jada fast ho jayega
+
+
+
+// JSX - javascript XML
+
+// it is just a combination of javascript and html
+// means we can write html inside javascript
+
+// the extension for jsx files is .jsxy
+
+// creating a h1 tag in jsx
+var h1 = <h1>Hello</h1>
+
+
+
+// feature based vs atomic design folder structures
+
+// ek page h uspe sbse phle navbar h
+// usme text logo or navigation things jaise home about contact login etc.
+
+// uskobaad hero section etc 
+// ye sab mila k hmne bna liya h ek landing page 
+
+// is landing page ko bnane k dotarike h 
+// 1. feature based - features k basis par alag alag component bnana 
+// jaise navigation bar ek feature h , card ek feature h
+
+// 2. Atomic - ekek single single jaise heading button etc 
+// inko component bna diya h or inko  ab hum multiple jgh use krege
+// har ek chhoti se chhoti chij ko component bna dena 
+
+// humko kisi ek ko preferences nhi deni h 
+// humko dono ka combination use krna h 
+// mtlb dono ko hin use karna h 
+

@@ -1,0 +1,35 @@
+// index.css me  hum jo bhi likhege vo sab k upar applicable h 
+
+// par hum ye nhi chahte ki hum saare files ki css ek hi jgh likhe 
+// qki agar kisi ki class same ho gyi to same hi properties apply ho jayegi iske hmko nyi files bnani or use krnipdegi
+
+// hum src k andat styles folder bnayege 
+
+// ab is sty;es folder me hm har file k liye alag alag css files bnayege 
+
+// par ye tarika bhi prefferable nhi hota h isme bhi chije collide ho jati h or// khi ki khi properties apply ho jaati h
+
+// is liye hum use krege module css
+
+// isme hum sabse phle folder structure ko chnage krege
+
+// components folder me direct jsx files bnane ki jgh
+// jis naam ki file bnani h us naam ka folder bnayege phle components me 
+// or phir us folder me jsx file bnayege
+
+// css files ko bhi styles folder me na rkhte huye hum 
+// jis folder me jsx files rkhi h usi folder me rkhege or
+// naam ko button.css ki jgh 
+button.module.css likhege
+
+// ab import aise krege
+import styles from './Button.module.css'
+
+// or ab normal className='btn' aise nhi likhege ab likhege
+ClassName={styles.btn}
+
+// ab ye tarika perfectly work karega 
+// koi bhi properties bewajh collide nhi karegi
+
+// isse ek fayda ye bhi hoga ki 
+// agar koi hmara code inspect karta h browser pe to vha par class ka naam kuchh alag hi show hoga

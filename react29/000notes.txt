@@ -1,0 +1,107 @@
+// Nested Routing
+
+// npm i react-router-dom
+// main.jsx me app ko wrap kro BrowserRouter se
+import {Browserrouter} from 'react-dom-router'
+
+import {Route , Routes} from 'react-router-dom'
+
+// sab shi chl rha h
+// par abhi aisa h ki 
+// agar koi galta route par jata h to kuchh render nhi hoga
+// Navbar or footer dihege page pe bs 
+// par hum chahte  h ki agar koi glt route enter kre to error vala page dikhe 
+// to hm uske liye bhi jsx page bnayege
+
+// usk liye aisa route bnega
+<Route path='*' element={<NotFound ></NotFound>} />
+// path='*' mtlb koi bhi glt route 
+
+
+// 404 k liye achchha sa page 
+// go to 404 page code pen
+// select design copy code 
+
+////////////////////////////////////////
+
+// Nested Route
+
+// do tarika h nested routes bnane k 
+// 1. Basic tarika 
+// pages me bnalo nya element 
+// or uska route bnalo aisa
+<Route path='/product/men' element={<Men />} />
+
+
+// 2. jo hmne product k liye route bnaya tha 
+<Route path='/product/men' element={<Men />} />
+
+// ye abhi self closing tag h par nested routing k liye hum isko closing tag bnayege
+<Route  path='/product' element={<Product />}> 
+        <Route path='women' element={<Women />} />
+</Route>
+
+// and in the product.jsx\
+import { Outlet } from "react-router-dom";
+
+<Outlet /> // in the last
+
+
+///////////////////////////////////
+
+// Dynamic Routing
+
+// hmne bnaya h courses route 
+<Route  path='/courses' element={<Courses />} />
+
+// ab is courses route par hmko bnana h dynamic routes
+// jiss koi agar /courses/kuchhbhi likjhta h to bhi error na aaye 
+
+<Route  path='/courses/:id' element={<CourseDetail />} />
+
+// ye h dynamic route 
+// ab agar courses k baad /kuchhBhi likhe to  bhi id vala courseDetail khule
+
+// ab agar ye bhi likhu to bhi courseDetailPage khulega
+
+http://localhost:5173/courses/12
+
+// par abhi to hum ek hi page render kr rhe h 
+// tb kya jb humko alag alag courses k page render karne hoge 
+
+// uske liye hum ek hook use karege useParams()  jo ki react-router-dom se import karna h 
+
+import { useParams } from 'react-router-dom'
+
+const params = useParams()
+console.log(params)
+
+// hmne chlaya route
+http://localhost:5173/courses/frontend
+
+// hmko console pr milega object 
+{id: 'frontend'}
+
+// agar hum 
+<Route  path='/courses/:courseId' element={<CourseDetail />} />
+
+// to hmko console par milega object
+{courseId: 'frontend'}
+
+
+// useNavigate
+// in the Navbar2 page
+import { useNavigate } from 'react-router-dom'
+
+const navigate = useNavigate()
+
+  const navHome = ()=>{
+    // console.log('Navigating to Home Page')
+   navigate('/')
+  }
+
+
+// Back karne k liye
+<button className='bg-emerald-800 px-5 py-2 rounded m-2 cursor-pointer active:scale-90 font-medium'onClick={()=>{
+        navigate(-1)
+      }} >Back</button>

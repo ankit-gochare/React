@@ -1,0 +1,42 @@
+// events kaise handle karna h react me 
+
+// jaise button click se change username
+
+// do trh se hm ye kar skte h 
+// 1. 
+const btnClicked=()=>{
+    console.log('button is clicked')
+  } 
+
+  <button onClick={btnClicked} >Change User</button>
+
+// agar hmne yhi call kardiya to autoatically hi chl jayege 
+ <button onClick={btnClicked()} >Change User</button>
+ // ye nhi karna h 
+
+ // 2.
+ <button onClick={()=>{
+    console.log('button is clicked')
+  } } className='m-10' >explore more</button>
+    </div>
+
+
+// ab hum chahte h ki jb bhi event ho to hko koi argument bhi mile hmare function k liye
+
+// 1.
+<input onChange={(elem)=>{console.log('user is typing' , elem.target.value)}} type="text" placeholder='Enter name' className='m-10 px-10 py-20 ' />
+
+// 2.
+const inputChange = (arg)=>{
+    console.log('user is typing' , arg)
+  }
+
+<input onChange={(elem)=>{
+      inputChange(elem.target.value)
+      }} type="text" placeholder='Enter name' className='m-10 px-10 py-20 ' />
+
+
+
+
+
+

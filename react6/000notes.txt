@@ -1,0 +1,35 @@
+// same types k multiple components bnana h par with diffrenet data in them
+// this done through props drilling
+
+// props drilling
+// ab hum data bhejege cards me
+// data hmesha parent se child ko bhejte h na ki child se parent ko 
+
+// App Card ka parent h to 
+// hum App k through Card ko Data bhejege 
+
+// ab agar Card ka bhi child h image 
+// to hum Card se data bhej skte h image ko but not vise versa
+
+// kaise bhejeg 
+// eg.
+<Card user='Ankit' />
+// yha jo user h usko hi bolte h props(property)
+
+// par jb hum argument receiving function me dekhege to ye data user humko object k form me milega
+Object
+user: "Ankit"
+
+// maan lo hum parameter ka name props hi rkhte h to 
+// is Ankit ko access karne k liye likhna hoga 
+props.user
+
+// agar number pass krna as props to 
+age={20}
+
+// is age ko access karne ka 
+props.age
+
+// agar ek se jada chij bhejni ho as props 
+// parent se bhejte time jaise ek props likha tha same vaise hi dusra bhi likh dege 
+// or receive bhi same hi tarike se hoga 

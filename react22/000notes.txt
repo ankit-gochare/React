@@ -1,0 +1,7 @@
+// jb hum props drilling karte h 
+// to props parent se child ki or chlte h 
+
+// app-> navbar-> sidebar-> userprofile->username
+// par data kbhi child se parent ki trf nhi ja skta h 
+
+// isko fix krne k liye bhi ek tarika hota h 

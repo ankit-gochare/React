@@ -1,0 +1,363 @@
+// Form Handling in react
+
+import React from 'react'
+
+const App = () => {
+
+  const submitHandler = ()=>{
+      console.log("Form Submitted!")
+  }
+
+  return (
+
+    <div>
+      <form action="" onSubmit={submitHandler} >
+        <input className='px-20 py-10 m-10 text-2xl bg-gray-500' type="text" placeholder='Enter you name' />
+        <button className='px-20 py-10 m-10 text-2xl bg-gray-500' >Submit</button>
+      </form>
+    </div>
+  )
+}
+
+export default App
+
+// jb hum ye code likhte h to
+// hmko console pe 
+Form Submitted!
+// likha hua dikhayi deta hb pr just a moment k liye or phir refresh ho jata ho jata 
+// kyuki ye form ka default behaviour h 
+// to hmko is chij ko rokne k iye 
+// from k default behaviour ko prevent karna hoga 
+
+const submitHandler = ()=>{
+      e.preventDefault()
+      console.log("Form Submitted!")
+  }
+
+<form action="" onSubmit={(e)=>{
+        submitHandler(e)
+      }} >
+
+// ab hmara page reload hona bnd ho gya h 
+// submit karne pr
+// or console par bhi dikh rha h
+Form Submitted!
+
+// to humne form ko handle kar liya h 
+
+
+
+
+///////////////////////////////////////////////
+
+// Form Handling code with harry
+// using React Hook form 
+
+// agar hum sirf vanilla react ka use karke from bnate h to hmko bhot saare validations lgte h 
+// is liye hum use karege ek library
+// React Hook Form
+
+
+// got to 
+React hook Form 
+
+// get started 
+// switch to js 
+npm install react-hook-form
+
+import { useForm } from "react-hook-form"
+
+const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+    } = useForm()
+
+
+<form onSubmit={handleSubmit(onSubmit)}>
+
+const onSubmit = (data) => console.log(data)
+
+// paste this in all input - except submit 
+{...register("example")}
+// example ki jgh pr name likhna h jaise username, password
+
+// or ye likhen k baad hmko name or id dene ki jrurt hinhi h input ko 
+// sirf type btana h input ka or placeholder
+
+
+// hmara form abhin aisa h 
+ <form onSubmit={handleSubmit(onSubmit)}>
+          <input {...register("username")} type="text" placeholder='Enter username' />
+          <br /><br />
+          <input {...register("password")} type="password" placeholder='Enter your password' />
+          <br /><br />
+          <input type="submit" value="submit" />
+        </form>
+
+// submit karne par 
+// console par hmko fill kiya hua username or password 
+// object k form me mil rha h 
+{username: 'ankit__gochare_', password: 'ankit@123'}
+
+
+// agar chahe constraints lgana username ya password par to hum vo bhi ;ga skte h 
+// registr user function me 
+<input {...register("username" ,{required:true , minLength:5 , maxLength:20} )} type="text" placeholder='Enter username' />
+
+// or agar constraints fulfill nhi hue to errors aayege 
+<input {...register("username" ,{required:true , minLength:5 , maxLength:20} )} type="text" placeholder='Enter username' />
+{errors.username && errors.username.message}
+
+// or is tarh hum erros ko handl karege 
+
+
+// output ewhen connstraints are fulfilled 
+{username: 'ankit__gochare_', password: 'ankit@123'}
+
+// output when constarints are not fulfilled
+// form submit hi nhi ho rha h 
+
+
+// agar hum chahte h ki error show bhi ho to aise likhn pdega 
+ <input {...register("username" ,{required:true , minLength:5 , maxLength:20} )} type="text" placeholder='Enter username' />
+{errors.username && <div>The username must contaoin atleast 5 characters and atmost 20 characaters</div> }
+
+// ye error from me hi show hoga 
+// console par nhi 
+
+// abhi to hum ek general error de rhe 
+// ar agar hum chahe ki ye btaye user ko ki specific kya dikkat h
+// minlength se km characters
+// maxlength se jada characters
+// ya input diya hi nhi 
+// ye sab hum condition checks ki help se 
+// alag alag case me alag alag error message de skte h 
+
+
+// ye lrne k liye hmko minlength length , maxLength etc ko direct number ya value ki jgh ek ibject dena hoga 
+// jisme message bhi dege jo error k time show hoga 
+ <input {...register("username" ,{required:{value:true , message: "The username is mandatory"} , minLength:{value:5 , message: "The username must contain atleast 5 characters"}, maxLength:{value:20 , message: "The username must contain atmost 20 characters"}} )} type="text" placeholder='Enter username' />
+{errors.username && <div className='red'  >{errors.username.message}</div> }
+
+
+
+
+
+// real jaisa dikhane k liye
+const delay = (d)=>{
+      return new Promise((resolve , reject)=>{
+        setTimeout(()=>{
+          resolve()
+        } , d*1000);
+      })
+    }
+
+    const onSubmit = async (data) => {
+      await delay(4)
+      console.log(data)
+    }
+
+// isse hmara output 4 second baad aayega 
+
+// delay hum isliye den a chahte h ki
+// utte tie tk koi loader ya loading show kr ske hum screen par 
+// or submit button ko disable kr kre utte time k liye taaki user ek se jada baar submit n kre form
+
+ const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors , isSubmitting },
+    } = useForm();
+
+// isme isSubmitting add  kiya 
+
+<input disabled={isSubmitting} type="submit" value="submit" />
+
+// or isse jb tk submit nhi hoga tb tk loading dikhayega 
+return (
+    <>
+    {isSubmitting && <div>Loading......</div> }
+// jb bhi hum is trh se condition lgate h 
+// or condition true  ho jaye to jis element k upar ya  niche ye likh h vhi par ye div bneg or ye show hoga page par  
+
+
+
+// ok yhba tk sb shi se kaam kr he h 
+
+// ab maan lete h ki jo form hmne bnaya h vo login form h 
+// or jo username k liye password likha h vo match nhi kar rha handl
+// to server error de rha h 
+
+// to hum uska error bhi show kara skte h 
+{errors.myForm && <div className='red'  >{errors.myForm.message}</div> }
+
+// kuchh is trh 
+// par sirf ye likhne se error show nhi hoga hmko custom error throw karna pdega 
+
+// isme setError add krke 
+const {
+    register,
+    handleSubmit,
+    setError,
+    watch,
+    formState: { errors , isSubmitting },
+    } = useForm();
+
+// isme condition deke
+const onSubmit = async (data) => {
+      await delay(2) // network delay
+      console.log(data)
+      if(data.username !== "Sarthak" || data.password !== "123456789" )
+      {
+        setError("myForm" ,{message: "Username or Password is incorrect "} )
+      }
+    }
+
+// aise hin hum or bhi erros de skte h 
+const onSubmit = async (data) => {
+      await delay(2) // network delay
+      console.log(data)
+      // if(data.username !== "Sarthak" || data.password !== "123456789" )
+      // {
+      //   setError("myForm" ,{message: "Username or Password is incorrect "} )
+      // }
+
+      if(data.username === "rohan")
+      {
+        setError("blocked" ,{message: "The user is blocked"} ) 
+      }
+    }
+
+{errors.blocked && <div className='red'  >{errors.blocked.message}</div> }    
+
+
+
+
+
+// ab agar hum form ka data backend par bhejna chahte h to 
+
+// hym data ko fetch api ki help se post krege express app ko 
+
+// create a backend folder in 11-React 
+// make a file server.js in Backend 
+
+// server.js me express ka code likho
+
+// agar hu chahe ki hmara backend alag chle or frontend alag chle to hum 
+// is backend o as npm project initialize kar skte h 
+// 
+
+// or agar hum chate h ki sbkuchh ek saaath chle 
+
+// to hum bahar hi express ko install kar skte h
+
+// hum bahar hi install kar rhe h 
+
+npm i express@4
+// @4 version k liye h 
+
+// go to expressjs.com and copy
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/', (req, res) => {
+  res.send('Hello World!')
+})
+
+app.listen(port, () => {
+  console.log(`Example app listening on port ${port}`)
+})
+// paste in server.js 
+
+[nodemon] starting `node Backend/server.js`
+Example app listening on port 3000
+
+
+// ab hmara backend bhi chl rha h 
+
+
+// ab hum onSubmit me se delay hrakar actual me data send karte h 
+// ab humko dono server ek saath chlane hoge 
+
+// hum ek post method bnayege server.js me
+app.post('/', (req, res) => {
+    console.log(req.form)
+    res.send("hello form data ")
+})
+
+
+// on submit ko aisa likhege :
+ const onSubmit = async (data) => {
+      let r = await fetch("http://localhost:3000/" , {method:"POST"})
+      let res = await r.text()
+      console.log(data , res)
+    }
+
+// abhi hum form submit kar rhe h to 
+// cors policy ka error aa rha h 
+
+//// usko solve karne k liye 
+// ji terminal pe backend ka server chl rha h uspe 
+npm i cors 
+// ab hmko cors ko import karna pdega 
+
+// go to cors npm and copy
+import cors from 'cors';
+
+app.use(cors())
+
+// paste both in server.js and try submitting again 
+
+// now working
+{username: 'ankit__gochare_', password: '12345678'} 'Hello World!'
+
+// hmo ye jo object mila h ye 
+// form ka data h 
+
+// or jo Hello world mila h vo 
+// backend k server pe jo data h vo h 
+
+// agar hum chate h ki data send ho form ka backend pe to
+const onSubmit = async (data) => {
+      // await delay(2) // network delay
+
+      let r = await fetch("http://localhost:3000/" , {method: "POST" ,headers: {
+      "Content-Type": "application/json"
+    }, body: JSON.stringify(data)})  
+      let res = await r.text()
+      console.log(data , res)
+     
+    }
+// or backend me 
+app.post('/', (req, res) => {
+    console.log(req.body)
+    res.send("hello form data ")
+})
+
+// ab submit krne pr 
+// backend vale console par undefined aara h 
+
+// iske liye hmko install karna pdega body-parser
+npm i body-parser
+
+import bodyParser from 'body-parser';
+app.use(bodyParser.json())
+
+// ab submit par 
+// frontend console par
+{username: 'rohit45', password: '123456789'} 'hello form data '
+
+// backend console par 
+{ username: 'ankit__gochare_', password: '123456789' }
+
+
+
+// sb kuchh working 
+
+// par hmne backend or frontend dono ek hi nodemodule se chla diya h 
+// par usualyy hum backend ko alag bnate h taaki hum 
+// backend ek frontend dono alag alag host kar ske 

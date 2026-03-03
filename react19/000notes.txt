@@ -1,0 +1,112 @@
+// agar hm console pe kuchh bhi print kre vo do baar print ho to 
+main.jsx me jaake strict mode bnd kr dena 
+
+// useEffect
+
+// useeffect main process k side by side multiple chijo ko karne ka kaam krta h 
+// jaise api calling , DOM manipulation
+
+// useEffect ka use hum karte h side stack/queue me kuchh chijo ko chlane k liye  
+
+// jb hmne ye code bnaya
+import React from 'react'
+
+const App = () => {
+
+  const r = Math.random() 
+  const random = ()=>{
+    console.log(r)
+  }
+
+  random()
+
+  return (
+    <div>App is the</div>
+  )
+}
+
+export default App
+
+// to yha jo h random function h vo main process k saath hi chl rha h to multile times chl rha h har change par
+
+// par hum nhi chahte ki ye ho 
+
+// to hmko main procee se alag side by side chlana hoga 
+// yha kaam aayega useEffect
+
+// use karne k liye
+useEffect // likho or enter kro to import ho jayega
+
+// ab hmko iske callback me ek function dena hoga
+
+useEffect(()=>{
+
+})
+
+
+useEffect(()=>{
+    console.log("Useeffect is running")
+  })
+
+// agar hum aise function likhe useEffect k andar to 
+// useEffect is function main process k side by side rkh dega 
+// or jab react main process ki rendering process complete ho jayegi usk baad 
+// usk baad is function ko chlayega 
+
+// yha hmko ye yaad rkhn h ki ye dono chije parallely kbhi bhi execute nhi ho skti 
+// jb rendering process khtm hogi react ki tb hi useEffect vala function chlega
+
+
+//////
+const [num, setNum] = useState(0)
+
+<h1>{num} </h1>
+      <button onClick={()=>{
+        setNum(4)
+      }} >Click</button>
+
+// yha ye hoga ki jb jb num ki state change hogi tb tb useEffect vala function chlta hi rhega
+// agar hum setNum(num+1) karte h to har baar num ki value change hogi 
+// to hum jitne baar click krege utne baar chleega // isko bolte h mounting
+
+// or agar hard code krke setNum(1)
+// kiya to sirf ek baar chlega click pr
+// uske baad kyuki state change nhi hori o nhi chlega 
+
+// par ye bhi proper use nhi h useEffect ka 
+
+// isko or better trike se karne k liye 
+// hum useeffect k function k saath pass krege dependencies
+
+// hmne pass kiya h dependency ka empty array 
+// to ab ye sirf page refresh par hi chlega 
+// btn click se mtlb nhi rhega
+
+
+// ab hm dependencies dena chate h to
+
+      <h1>num1 is {num} </h1>
+      <h1>num2 is {num2} </h1>
+      <button className='px-30 py-10 bg-gray-700 rounded-2xl active:scale-90'
+      onMouseEnter={()=>{
+        setNum(num+1)
+      }}  onMouseLeave={()=>{
+        setNum2(num2+3)
+      }} >Hover</button>
+
+// isme chahte h ki jb jb num ki value change ho tb tb chle useEffect vaala function 
+
+// to vo function ab kuchh aisa dikhega
+useEffect(()=>{
+    console.log("UseEffect is running")
+  } ,[num] )
+
+// to ab num bn chuka h ek dependency
+// ab kyuki hum num1 ko ek se hi increase r rhe h ek click par to 
+// jitni value hogi num1 ki utni hi baar useeffect function bhi chla hoga 
+
+
+/////////////////
+// isse achanging aur b changing functions jo h vo 
+// main process k satth nhi chleega
+// side stack me chlege
